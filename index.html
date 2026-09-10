@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Starsky International Education Center</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --ink: #1C2620;
+    --paper: #FAF8F2;
+    --green: #2C4A3B;
+    --green2: #3E6552;
+    --gold: #B8923F;
+    --sand: #EFE9DA;
+    --clay: #A8532E;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  .font-serif { font-family: 'Fraunces', Georgia, serif; }
+  img { display: block; }
+  a { text-decoration: none; }
+  button { font-family: inherit; border: none; cursor: pointer; background: none; }
+  .icon { display: inline-block; vertical-align: middle; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+
+  .max-w-7xl { max-width: 80rem; margin-left: auto; margin-right: auto; }
+  .max-w-3xl { max-width: 48rem; margin-left: auto; margin-right: auto; }
+  .max-w-2xl { max-width: 42rem; }
+  .container-pad { padding-left: 1.25rem; padding-right: 1.25rem; }
+  @media (min-width: 640px) { .container-pad { padding-left: 2rem; padding-right: 2rem; } }
+
+  /* ---------- Navbar ---------- */
+  header#site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    transition: background-color .3s ease, box-shadow .3s ease;
+    background-color: transparent;
+  }
+  header#site-header.scrolled, header#site-header.menu-open {
+    background-color: var(--paper);
+    box-shadow: 0 4px 24px rgba(28,38,32,0.08);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 76px;
+  }
+  .logo-link { display: flex; align-items: center; gap: .75rem; flex-shrink: 0; }
+  .logo-badge {
+    width: 52px; height: 48px; object-fit: contain;
+  }
+  .logo-text {
+    font-size: 1.125rem; line-height: 1.3;
+    color: var(--paper);
+    transition: color .3s ease;
+  }
+  header#site-header.scrolled .logo-text, header#site-header.menu-open .logo-text { color: var(--ink); }
+  @media (min-width: 640px) { .logo-text { font-size: 1.25rem; } }
+
+  nav.desktop-nav { display: none; align-items: center; gap: 2rem; }
+  @media (min-width: 1024px) { nav.desktop-nav { display: flex; } }
+  nav.desktop-nav a {
+    font-size: 15px; font-weight: 500; color: var(--paper);
+    transition: opacity .2s ease, color .3s ease;
+  }
+  header#site-header.scrolled nav.desktop-nav a { color: var(--ink); }
+  nav.desktop-nav a:hover { opacity: .7; }
+
+  .enquire-btn-wrap { display: none; }
+  @media (min-width: 1024px) { .enquire-btn-wrap { display: block; } }
+  .btn-gold {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .625rem 1.25rem; border-radius: 999px;
+    font-size: .875rem; font-weight: 600;
+    background-color: var(--gold); color: var(--ink);
+    transition: transform .2s ease;
+  }
+  .btn-gold:hover { transform: scale(1.03); }
+
+  .mobile-toggle { display: block; padding: .5rem; margin-right: -.5rem; }
+  @media (min-width: 1024px) { .mobile-toggle { display: none; } }
+
+  .mobile-menu {
+    overflow: hidden; max-height: 0; transition: max-height .3s ease;
+    background-color: var(--paper);
+  }
+  @media (min-width: 1024px) { .mobile-menu { display: none; } }
+  .mobile-menu.open { max-height: 520px; }
+  .mobile-menu nav { display: flex; flex-direction: column; padding: .25rem 1.25rem 1.5rem; }
+  .mobile-menu nav a {
+    padding: .75rem 0; font-size: 1rem; font-weight: 500; color: var(--ink);
+    border-bottom: 1px solid rgba(28,38,32,0.08);
+  }
+  .mobile-menu .btn-gold { margin-top: 1rem; justify-content: center; text-align: center; }
+
+  /* ---------- Hero ---------- */
+  section#home {
+    position: relative; width: 100%; height: 92vh; min-height: 560px; overflow: hidden;
+  }
+  .hero-slide {
+    position: absolute; inset: 0; opacity: 0; z-index: 0;
+    transition: opacity 1.2s ease-in-out;
+  }
+  .hero-slide.active { opacity: 1; z-index: 1; }
+  .hero-slide img {
+    width: 100%; height: 100%; object-fit: cover;
+    transform: scale(1); transition: transform 6s ease-out;
+  }
+  .hero-slide.active img { transform: scale(1.04); }
+  .hero-slide .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,26,22,0.55) 0%, rgba(20,26,22,0.35) 45%, rgba(20,26,22,0.75) 100%);
+  }
+  .hero-content-wrap {
+    position: relative; z-index: 10; height: 100%;
+    display: flex; align-items: flex-end;
+  }
+  @media (min-width: 640px) { .hero-content-wrap { align-items: center; } }
+  .hero-content-inner { padding-bottom: 4rem; width: 100%; }
+  @media (min-width: 640px) { .hero-content-inner { padding-bottom: 0; } }
+  .hero-text-box { max-width: 36rem; }
+  .hero-headline {
+    font-size: 2.5rem; line-height: 1.05; margin-bottom: 1.25rem; color: var(--paper);
+    animation: heroFade .9s ease;
+  }
+  @media (min-width: 640px) { .hero-headline { font-size: 3rem; } }
+  @media (min-width: 768px) { .hero-headline { font-size: 3.75rem; } }
+  .hero-text { font-size: 1rem; margin-bottom: 2rem; max-width: 28rem; color: rgba(250,248,242,0.88); }
+  @media (min-width: 640px) { .hero-text { font-size: 1.125rem; } }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+  .btn-outline-light {
+    padding: .875rem 1.5rem; border-radius: 999px; font-weight: 600; font-size: .875rem;
+    border: 1px solid rgba(250,248,242,0.6); color: var(--paper);
+    transition: background-color .2s ease;
+  }
+  .btn-outline-light:hover { background-color: rgba(255,255,255,0.1); }
+  .hero-arrow {
+    display: none; position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+    width: 44px; height: 44px; border-radius: 999px; align-items: center; justify-content: center;
+    background-color: rgba(250,248,242,0.15); backdrop-filter: blur(6px);
+    transition: background-color .2s ease;
+  }
+  @media (min-width: 640px) { .hero-arrow { display: flex; } }
+  .hero-arrow:hover { background-color: rgba(255,255,255,0.2); }
+  .hero-arrow.prev { left: 1.25rem; }
+  .hero-arrow.next { right: 1.25rem; }
+  .hero-dots {
+    position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 10;
+    display: flex; gap: .5rem;
+  }
+  .hero-dot {
+    height: 6px; border-radius: 999px; width: 8px;
+    background-color: rgba(250,248,242,0.5);
+    transition: width .3s ease, background-color .3s ease;
+  }
+  .hero-dot.active { width: 28px; background-color: var(--gold); }
+
+  @keyframes heroFade {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Reveal ---------- */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Section Header ---------- */
+  .section-eyebrow { font-size: .875rem; font-weight: 500; margin-bottom: .75rem; color: var(--green2); }
+  .section-eyebrow.light { color: var(--gold); }
+  .section-title {
+    font-size: 1.875rem; line-height: 1.1; margin-bottom: 1rem; color: var(--ink);
+  }
+  @media (min-width: 640px) { .section-title { font-size: 2.25rem; } }
+  @media (min-width: 768px) { .section-title { font-size: 2.75rem; } }
+  .section-title.light { color: var(--paper); }
+  .section-text { font-size: 1rem; line-height: 1.6; color: rgba(28,38,32,0.72); }
+  @media (min-width: 640px) { .section-text { font-size: 1.125rem; } }
+  .section-text.light { color: rgba(250,248,242,0.8); }
+  .text-center-mx { margin-left: auto; margin-right: auto; text-align: center; }
+
+  /* ---------- About / Welcome ---------- */
+  section#about { padding: 5rem 0; background-color: var(--paper); }
+  @media (min-width: 640px) { section#about { padding: 7rem 0; } }
+  .about-grid {
+    display: grid; gap: 3rem; align-items: center; grid-template-columns: 1fr;
+  }
+  @media (min-width: 1024px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+  .about-img-wrap { position: relative; }
+  .about-img-wrap img {
+    width: 100%; height: 420px; object-fit: cover; border-radius: 1rem;
+  }
+  @media (min-width: 640px) { .about-img-wrap img { height: 520px; } }
+  .about-badge {
+    display: none; position: absolute; bottom: -2rem; right: -2rem;
+    width: 176px; height: 128px; border-radius: .75rem; padding: 1.25rem;
+    flex-direction: column; justify-content: center; background-color: var(--green);
+  }
+  @media (min-width: 640px) { .about-badge { display: flex; } }
+  .about-badge .num { font-size: 1.875rem; color: var(--paper); }
+  .about-badge .lbl { font-size: .75rem; margin-top: .25rem; color: rgba(250,248,242,0.75); }
+
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 24rem; margin-top: 2rem; }
+  .stats-row .num { font-size: 1.875rem; color: var(--green); }
+  .stats-row .lbl { font-size: .875rem; margin-top: .25rem; color: rgba(28,38,32,0.65); }
+  .read-more-link {
+    display: inline-flex; align-items: center; gap: .5rem; margin-top: 2.25rem;
+    font-weight: 600; font-size: .875rem; color: var(--green);
+    padding-bottom: .25rem; border-bottom: 2px solid var(--gold);
+  }
+
+  /* ---------- Why Choose Us ---------- */
+  section.why { padding: 5rem 0; background-color: var(--sand); }
+  @media (min-width: 640px) { section.why { padding: 7rem 0; } }
+  .feature-grid {
+    display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3.5rem;
+  }
+  @media (min-width: 640px) { .feature-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .feature-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .feature-card {
+    padding: 2rem; height: 100%; border-radius: 1rem;
+    background-color: var(--paper); border: 1px solid rgba(28,38,32,0.08);
+    transition: transform .3s ease;
+  }
+  .feature-card:hover { transform: translateY(-6px); }
+  .feature-icon-wrap {
+    width: 48px; height: 48px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;
+    background-color: var(--sand);
+  }
+  .feature-card h3 { font-size: 1.25rem; margin-bottom: .625rem; color: var(--ink); }
+  .feature-card p { font-size: .875rem; line-height: 1.6; color: rgba(28,38,32,0.68); }
+
+  /* ---------- Academic Programs ---------- */
+  section#academics { padding: 5rem 0; background-color: var(--paper); }
+  @media (min-width: 640px) { section#academics { padding: 7rem 0; } }
+  .academic-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3.5rem; }
+  @media (min-width: 640px) { .academic-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .academic-grid { grid-template-columns: repeat(4, 1fr); } }
+  .academic-card { position: relative; border-radius: 1rem; overflow: hidden; height: 420px; }
+  .academic-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .7s ease;
+  }
+  .academic-card:hover img { transform: scale(1.1); }
+  .academic-card .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(28,38,32,0) 30%, rgba(28,38,32,0.9) 100%);
+  }
+  .academic-card .content { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; }
+  .academic-card .ages { font-size: .75rem; font-weight: 500; margin-bottom: .25rem; color: var(--gold); }
+  .academic-card h3 { font-size: 1.5rem; margin-bottom: .5rem; color: var(--paper); }
+  .academic-card .desc { font-size: .875rem; margin-bottom: 1rem; color: rgba(250,248,242,0.85); }
+  .academic-card .link { display: inline-flex; align-items: center; gap: .375rem; font-size: .875rem; font-weight: 600; color: var(--paper); }
+
+  /* ---------- School Life ---------- */
+  section#student-life { padding: 5rem 0; background-color: var(--ink); }
+  @media (min-width: 640px) { section#student-life { padding: 7rem 0; } }
+  .life-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3.5rem; }
+  @media (min-width: 640px) { .life-grid { grid-template-columns: repeat(3, 1fr); } }
+  .life-item { position: relative; border-radius: .75rem; overflow: hidden; height: 220px; }
+  @media (min-width: 640px) { .life-item { height: 280px; } }
+  .life-item.tall { height: 280px; }
+  @media (min-width: 640px) { .life-item.tall { height: 100%; grid-row: span 2; } }
+  .life-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+  .life-item:hover img { transform: scale(1.1); }
+  .life-item .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(28,38,32,0) 55%, rgba(28,38,32,0.75) 100%);
+  }
+  .life-item .label { position: absolute; bottom: 1rem; left: 1rem; font-size: 1.125rem; color: var(--paper); }
+
+  /* ---------- Facilities ---------- */
+  section.facilities { padding: 5rem 0; background-color: var(--paper); }
+  @media (min-width: 640px) { section.facilities { padding: 7rem 0; } }
+  .facility-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem 1.5rem; margin-top: 3.5rem; }
+  @media (min-width: 640px) { .facility-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .facility-grid { grid-template-columns: repeat(3, 1fr); } }
+  .facility-img { border-radius: .75rem; overflow: hidden; height: 220px; margin-bottom: 1rem; }
+  .facility-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+  .facility-card:hover .facility-img img { transform: scale(1.1); }
+  .facility-card h3 { font-size: 1.125rem; color: var(--ink); }
+
+  /* ---------- Admissions CTA ---------- */
+  section#admissions {
+    position: relative; padding: 6rem 0; overflow: hidden; background-color: var(--green);
+  }
+  @media (min-width: 640px) { section#admissions { padding: 8rem 0; } }
+  section#admissions .bg-img {
+    position: absolute; inset: 0; opacity: .15;
+    background-image: url(study.png);
+    background-size: cover; background-position: center;
+  }
+  section#admissions .inner { position: relative; text-align: center; }
+  section#admissions h2 { font-size: 1.875rem; line-height: 1.2; margin-bottom: 1.25rem; color: var(--paper); }
+  @media (min-width: 640px) { section#admissions h2 { font-size: 2.25rem; } }
+  @media (min-width: 768px) { section#admissions h2 { font-size: 3rem; } }
+  section#admissions p { font-size: 1rem; margin-bottom: 2.5rem; color: rgba(250,248,242,0.82); }
+  @media (min-width: 640px) { section#admissions p { font-size: 1.125rem; } }
+  .admissions-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .btn-gold-lg { padding: .875rem 1.75rem; border-radius: 999px; font-weight: 600; font-size: .875rem; background-color: var(--gold); color: var(--ink); transition: transform .2s ease; }
+  .btn-gold-lg:hover { transform: scale(1.03); }
+  .btn-outline-lg { padding: .875rem 1.75rem; border-radius: 999px; font-weight: 600; font-size: .875rem; border: 1px solid rgba(250,248,242,0.55); color: var(--paper); transition: background-color .2s ease; }
+  .btn-outline-lg:hover { background-color: rgba(255,255,255,0.1); }
+
+  /* ---------- News & Events ---------- */
+  section#news { padding: 5rem 0; background-color: var(--sand); }
+  @media (min-width: 640px) { section#news { padding: 7rem 0; } }
+  .news-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3.5rem; }
+  @media (min-width: 640px) { .news-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .news-grid { grid-template-columns: repeat(4, 1fr); } }
+  .news-card {
+    border-radius: 1rem; overflow: hidden; height: 100%; display: flex; flex-direction: column;
+    background-color: var(--paper); border: 1px solid rgba(28,38,32,0.08);
+    transition: transform .3s ease;
+  }
+  .news-card:hover { transform: translateY(-6px); }
+  .news-card .img-wrap { height: 12rem; overflow: hidden; }
+  .news-card .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+  .news-card .img-wrap:hover img { transform: scale(1.1); }
+  .news-card .body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+  .news-meta { display: flex; align-items: center; gap: .75rem; font-size: .75rem; margin-bottom: .75rem; color: var(--green2); }
+  .news-meta .dot { color: rgba(28,38,32,0.3); }
+  .news-meta .date { color: rgba(28,38,32,0.5); }
+  .news-card h3 { font-size: 1.125rem; margin-bottom: .625rem; line-height: 1.35; color: var(--ink); }
+  .news-card .desc { font-size: .875rem; margin-bottom: 1.25rem; line-height: 1.6; flex: 1; color: rgba(28,38,32,0.65); }
+  .news-card .link { display: inline-flex; align-items: center; gap: .375rem; font-size: .875rem; font-weight: 600; color: var(--green); }
+
+  /* ---------- Testimonials ---------- */
+  section.testimonials { padding: 5rem 0; background-color: var(--paper); }
+  @media (min-width: 640px) { section.testimonials { padding: 7rem 0; } }
+  .testimonial-inner { text-align: center; }
+  .testimonial-inner .quote-icon { margin: 0 auto 1.5rem; display: block; }
+  .testimonial-quote {
+    font-size: 1.5rem; line-height: 1.35; margin-bottom: 2rem; color: var(--ink);
+    animation: fadeInSlow .6s ease;
+  }
+  @media (min-width: 640px) { .testimonial-quote { font-size: 1.875rem; } }
+  .testimonial-name { font-weight: 600; color: var(--green); }
+  .testimonial-role { font-size: .875rem; margin-top: .25rem; color: rgba(28,38,32,0.6); }
+  .testimonial-dots { display: flex; justify-content: center; gap: .5rem; margin-top: 2rem; }
+  .testimonial-dot { height: 6px; border-radius: 999px; width: 8px; background-color: rgba(28,38,32,0.15); transition: width .3s ease, background-color .3s ease; }
+  .testimonial-dot.active { width: 24px; background-color: var(--gold); }
+  @keyframes fadeInSlow { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ---------- Contact ---------- */
+  section#contact { padding: 5rem 0; background-color: var(--sand); }
+  @media (min-width: 640px) { section#contact { padding: 7rem 0; } }
+  .contact-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; margin-top: 3.5rem; }
+  @media (min-width: 1024px) { .contact-grid { grid-template-columns: 2fr 3fr; } }
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+  .contact-items { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+  .contact-item .icon-badge {
+    width: 44px; height: 44px; border-radius: 999px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; background-color: var(--paper);
+  }
+  .contact-item .lbl { font-size: .75rem; font-weight: 500; margin-bottom: .125rem; color: var(--green2); }
+  .contact-item .val { font-size: .875rem; color: var(--ink); }
+  .map-placeholder {
+    border-radius: 1rem; overflow: hidden; height: 14rem; display: flex; align-items: center; justify-content: center;
+    background-color: rgba(28,38,32,0.06); text-align: center; padding: 0 1.5rem;
+  }
+  .map-placeholder p { font-size: .75rem; color: rgba(28,38,32,0.55); margin-top: .5rem; }
+  .contact-form-wrap { border-radius: 1rem; padding: 1.5rem; background-color: var(--paper); }
+  @media (min-width: 640px) { .contact-form-wrap { padding: 2rem; } }
+
+  form#contact-form { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 640px) { form#contact-form { grid-template-columns: 1fr 1fr; } }
+  .field-full { grid-column: 1 / -1; }
+  .field label { font-size: .75rem; font-weight: 500; margin-bottom: .375rem; display: block; color: var(--ink); }
+  .field input, .field textarea {
+    width: 100%; padding: .75rem 1rem; border-radius: .5rem; font-size: .875rem; outline: none;
+    border: 1px solid rgba(28,38,32,0.15); color: var(--green); font-family: inherit;
+    transition: border-color .2s ease;
+  }
+  .field textarea { resize: none; }
+  .field input:focus, .field textarea:focus { border-color: var(--green); }
+  .submit-btn {
+    width: 100%; padding: .875rem 2rem; border-radius: 999px; font-weight: 600; font-size: .875rem;
+    background-color: var(--green); color: var(--paper); transition: transform .2s ease, opacity .2s ease;
+  }
+  @media (min-width: 640px) { .submit-btn { width: auto; } }
+  .submit-btn:hover { transform: scale(1.02); }
+  .submit-btn:disabled { opacity: .6; cursor: default; }
+
+  .success-box {
+    border-radius: 1rem; padding: 2.5rem; text-align: center; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background-color: var(--sand);
+  }
+  .success-box .check-badge {
+    width: 56px; height: 56px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem; background-color: var(--green);
+  }
+  .success-box h3 { font-size: 1.5rem; margin-bottom: .5rem; color: var(--ink); }
+  .success-box p { font-size: .875rem; max-width: 20rem; color: rgba(28,38,32,0.65); }
+  .success-box button { margin-top: 1.5rem; font-size: .875rem; font-weight: 600; text-decoration: underline; color: var(--green); }
+
+  /* ---------- Footer ---------- */
+  footer { padding: 4rem 0 2rem; background-color: var(--ink); }
+  .footer-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; padding-bottom: 3rem; }
+  @media (min-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .footer-grid { grid-template-columns: repeat(4, 1fr); } }
+  .footer-logo { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+  .footer-logo .badge { width: 36px; height: 36px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background-color: var(--green2); }
+  .footer-logo span { font-size: 1.125rem; color: var(--paper); }
+  .footer-col p { font-size: .875rem; line-height: 1.6; color: rgba(250,248,242,0.6); }
+  .footer-col h4 { font-size: .875rem; font-weight: 600; margin-bottom: 1rem; color: var(--paper); }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .625rem; }
+  .footer-col ul li a { font-size: .875rem; color: rgba(250,248,242,0.6); transition: color .2s ease; }
+  .footer-col ul li a:hover { color: #ffffff; }
+  .footer-socials { display: flex; gap: .75rem; margin-top: 1.25rem; }
+  .footer-socials a {
+    width: 36px; height: 36px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; background-color: rgba(250,248,242,0.1); color: var(--paper);
+    transition: background-color .2s ease;
+  }
+  .footer-socials a:hover { background-color: rgba(255,255,255,0.2); }
+  .footer-bottom {
+    padding-top: 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: .75rem;
+    border-top: 1px solid rgba(250,248,242,0.1);
+  }
+  @media (min-width: 640px) { .footer-bottom { flex-direction: row; } }
+  .footer-bottom p { font-size: .75rem; color: rgba(250,248,242,0.45); }
+
+  /* ---------- WhatsApp Floating Button ---------- */
+  .whatsapp-fab {
+    position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 50; display: flex; align-items: center;
+  }
+  @media (min-width: 640px) { .whatsapp-fab { bottom: 1.75rem; right: 1.75rem; } }
+  .whatsapp-fab .fab-label {
+    overflow: hidden; white-space: nowrap; font-size: .875rem; font-weight: 500; border-radius: 999px; padding-top: .5rem; padding-bottom: .5rem;
+    background-color: var(--ink); color: var(--paper);
+    max-width: 0; padding-left: 0; padding-right: 0; opacity: 0; margin-right: 0;
+    transition: max-width .3s ease, padding .3s ease, opacity .3s ease, margin .3s ease;
+  }
+  .whatsapp-fab.hovered .fab-label {
+    max-width: 220px; padding-left: 1rem; padding-right: 1rem; opacity: 1; margin-right: .625rem;
+  }
+  .whatsapp-fab .fab-btn {
+    width: 56px; height: 56px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+    background-color: #25D366; box-shadow: 0 10px 25px rgba(0,0,0,0.15); transition: transform .3s ease;
+  }
+  @media (min-width: 640px) { .whatsapp-fab .fab-btn { width: 64px; height: 64px; } }
+  .whatsapp-fab.hovered .fab-btn { transform: scale(1.08); }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header id="site-header">
+  <div class="max-w-7xl container-pad">
+    <div class="nav-inner">
+      <a href="#home" class="logo-link">
+        <img src="logo.png" alt="Starsky International Education Center logo" class="logo-badge" />
+        <span class="logo-text font-serif">Starsky International</span>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#academics">Academics</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#student-life">Student Life</a>
+        <a href="#news">News & Events</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+
+      <div class="enquire-btn-wrap">
+        <a href="#admissions" class="btn-gold">Enquire Now</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu">
+        <svg id="menu-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FAF8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <svg id="close-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1C2620" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#academics">Academics</a>
+      <a href="#admissions">Admissions</a>
+      <a href="#student-life">Student Life</a>
+      <a href="#news">News & Events</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#admissions" class="btn-gold">Enquire Now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="home">
+  <div class="hero-slide active" data-slide="0">
+    <img src="study.png" alt="School campus" />
+    <div class="overlay"></div>
+  </div>
+  <div class="hero-slide" data-slide="1">
+    <img src="student.png" alt="Students learning" />
+    <div class="overlay"></div>
+  </div>
+  <div class="hero-slide" data-slide="2">
+    <img src="Tycodo.png" alt="Students in Taekwondo training" />
+    <div class="overlay"></div>
+  </div>
+
+  <div class="hero-content-wrap">
+    <div class="max-w-7xl container-pad hero-content-inner">
+      <div class="hero-text-box">
+        <h1 class="hero-headline font-serif" id="hero-headline">Where Every Child Can Thrive</h1>
+        <p class="hero-text" id="hero-text">An inspiring environment where students learn, grow and achieve — guided by teachers who know them by name.</p>
+        <div class="hero-ctas">
+          <a href="#admissions" class="btn-gold">Apply Now</a>
+          <a href="#about" class="btn-outline-light">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="hero-arrow prev" id="hero-prev" aria-label="Previous slide">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FAF8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="hero-arrow next" id="hero-next" aria-label="Next slide">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FAF8F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+
+  <div class="hero-dots" id="hero-dots">
+    <button class="hero-dot active" data-dot="0" aria-label="Go to slide 1"></button>
+    <button class="hero-dot" data-dot="1" aria-label="Go to slide 2"></button>
+    <button class="hero-dot" data-dot="2" aria-label="Go to slide 3"></button>
+  </div>
+</section>
+
+<!-- ================= ABOUT / WELCOME ================= -->
+<section id="about">
+  <div class="max-w-7xl container-pad about-grid">
+    <div class="reveal about-img-wrap">
+      <img src="teacher.png" alt="Teachers at Starsky International Education Center" />
+      <div class="about-badge">
+        <p class="num font-serif" id="counter-years">0 yrs</p>
+        <p class="lbl">Building futures for 4 years</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <p class="section-eyebrow">Welcome to Starsky International</p>
+      <h2 class="section-title font-serif">A school built around how children actually learn</h2>
+      <p class="section-text">For almost three decades, we've kept our classes small, our teachers close to the curriculum they teach, and our campus a place where children want to be — not just have to be. We believe education works best when it's personal, and we've built every part of the school day around that idea.</p>
+
+      <div class="stats-row">
+        <div>
+          <p class="num font-serif" id="counter-ratio">0:1</p>
+          <p class="lbl">Student-teacher ratio</p>
+        </div>
+        <div>
+          <p class="num font-serif" id="counter-placement">0%</p>
+          <p class="lbl">University placement rate</p>
+        </div>
+      </div>
+
+      <a href="#academics" class="read-more-link">
+        Read more about our story
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="why">
+  <div class="max-w-7xl container-pad">
+    <div class="reveal max-w-2xl text-center-mx">
+      <p class="section-eyebrow">Why families choose us</p>
+      <h2 class="section-title font-serif">Six reasons parents trust us with their children</h2>
+    </div>
+
+    <div class="feature-grid" id="feature-grid"></div>
+  </div>
+</section>
+
+<!-- ================= ACADEMIC PROGRAMS ================= -->
+<section id="academics">
+  <div class="max-w-7xl container-pad">
+    <div class="reveal max-w-2xl">
+      <p class="section-eyebrow">Academic programs</p>
+      <h2 class="section-title font-serif">A clear path from first day to graduation</h2>
+      <p class="section-text">Each stage of school is taught by specialists who understand exactly what that age group needs to succeed.</p>
+    </div>
+
+    <div class="academic-grid" id="academic-grid"></div>
+  </div>
+</section>
+
+<!-- ================= SCHOOL LIFE ================= -->
+<section id="student-life">
+  <div class="max-w-7xl container-pad">
+    <div class="reveal max-w-2xl">
+      <p class="section-eyebrow light">Student life</p>
+      <h2 class="section-title font-serif light">School is more than the classroom</h2>
+      <p class="section-text light">Sport, music, art, and friendship — the parts of school days that students remember longest.</p>
+    </div>
+
+    <div class="life-grid" id="life-grid"></div>
+  </div>
+</section>
+
+<!-- ================= FACILITIES ================= -->
+<section class="facilities">
+  <div class="max-w-7xl container-pad">
+    <div class="reveal max-w-2xl">
+      <p class="section-eyebrow">Our campus</p>
+      <h2 class="section-title font-serif">Facilities designed around real learning</h2>
+    </div>
+
+    <div class="facility-grid" id="facility-grid"></div>
+  </div>
+</section>
+
+<!-- ================= ADMISSIONS CTA ================= -->
+<section id="admissions">
+  <div class="bg-img"></div>
+  <div class="max-w-3xl container-pad inner">
+    <div class="reveal">
+      <h2 class="font-serif">Give Your Child the Best Start</h2>
+      <p>Applications for the next academic year are open. Come and see the campus, meet the teachers, and ask us anything.</p>
+      <div class="admissions-ctas">
+        <a href="#contact" class="btn-gold-lg">Apply Now</a>
+        <a href="#contact" class="btn-outline-lg">Book a School Tour</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWS & EVENTS ================= -->
+<section id="news">
+  <div class="max-w-7xl container-pad">
+    <div class="reveal max-w-2xl">
+      <p class="section-eyebrow">News & events</p>
+      <h2 class="section-title font-serif">What's happening on campus</h2>
+    </div>
+
+    <div class="news-grid" id="news-grid"></div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials">
+  <div class="max-w-3xl container-pad testimonial-inner">
+    <div class="reveal">
+      <svg class="quote-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B8923F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+      <p class="testimonial-quote font-serif" id="testimonial-quote"></p>
+      <p class="testimonial-name" id="testimonial-name"></p>
+      <p class="testimonial-role" id="testimonial-role"></p>
+      <div class="testimonial-dots" id="testimonial-dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="max-w-7xl container-pad">
+    <div class="reveal max-w-2xl">
+      <p class="section-eyebrow">Get in touch</p>
+      <h2 class="section-title font-serif">Come and see the campus for yourself</h2>
+      <p class="section-text">Book a tour, ask a question, or start your application — we typically reply within one working day.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="reveal contact-info">
+        <div class="contact-items">
+          <div class="contact-item">
+            <span class="icon-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <p class="lbl">Address</p>
+              <p class="val">Ridgeway Lane, Off Limuru Road, Nairobi, Kenya</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="icon-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <div>
+              <p class="lbl">Phone</p>
+              <p class="val">+254 700 000 000</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="icon-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </span>
+            <div>
+              <p class="lbl">Email</p>
+              <p class="val">@starskyschool</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="icon-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C4A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <p class="lbl">Opening Hours</p>
+              <p class="val">Mon – Fri, 7:30am – 4:30pm</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3E6552" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.5rem;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p>Google Maps embed placeholder — add your campus location here</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal contact-form-wrap">
+        <div id="contact-form-container">
+          <form id="contact-form">
+            <div class="field">
+              <label for="f-name">Full Name</label>
+              <input required id="f-name" name="name" placeholder="Jane Wanjiku" />
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input required type="email" id="f-email" name="email" placeholder="jane@email.com" />
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone</label>
+              <input id="f-phone" name="phone" placeholder="+254 7XX XXX XXX" />
+            </div>
+            <div class="field">
+              <label for="f-subject">Subject</label>
+              <input id="f-subject" name="subject" placeholder="Admissions enquiry" />
+            </div>
+            <div class="field field-full">
+              <label for="f-message">Message</label>
+              <textarea required rows="4" id="f-message" name="message" placeholder="Tell us a little about your child and what you'd like to know..."></textarea>
+            </div>
+            <div class="field-full">
+              <button type="submit" class="submit-btn" id="submit-btn">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="max-w-7xl container-pad">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Starsky International Education Center logo" class="logo-badge" />
+          <span class="font-serif">Starsky International</span>
+        </div>
+        <p>A day school in Nairobi for students aged 3 to 18, built around small classes and teachers who stay.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#student-life">Student Life</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Admissions</h4>
+        <ul>
+          <li><a href="#admissions">How to Apply</a></li>
+          <li><a href="#admissions">Fees & Scholarships</a></li>
+          <li><a href="#admissions">School Calendar</a></li>
+          <li><a href="#admissions">Book a Tour</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>Ridgeway Lane, Off Limuru Road, Nairobi</li>
+          <li>+254 700 000 000</li>
+          <li>@starskyschool</li>
+        </ul>
+        <div class="footer-socials">
+          <a href="https://facebook.com/starskyschool" target="_blank" rel="noopener noreferrer" aria-label="Starsky School on Facebook">@starskyschool</a>
+          <a href="https://instagram.com/starskyschool" target="_blank" rel="noopener noreferrer" aria-label="Starsky School on Instagram">@starskyschool</a>
+          <a href="https://x.com/starskyschool" target="_blank" rel="noopener noreferrer" aria-label="Starsky School on X">@starskyschool</a>
+          <a href="https://linkedin.com/company/starskyschool" target="_blank" rel="noopener noreferrer" aria-label="Starsky School on LinkedIn">@starskyschool</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p id="footer-copyright"></p>
+      <p>Placeholder content — replace logo, images, and details before publishing.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= WHATSAPP FLOATING BUTTON ================= -->
+<a href="#" id="whatsapp-fab" class="whatsapp-fab" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+  <span class="fab-label">Chat with us on WhatsApp</span>
+  <span class="fab-btn">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.8 1h.03A7.95 7.95 0 0 0 20 12.1a7.9 7.9 0 0 0-2.4-5.78zM12.05 18.4h-.03a6.5 6.5 0 0 1-3.3-.9l-.24-.14-2.5.65.66-2.43-.16-.25a6.55 6.55 0 0 1 5.58-10.1 6.5 6.5 0 0 1 4.6 1.92 6.46 6.46 0 0 1 1.9 4.6 6.56 6.56 0 0 1-6.5 6.65zm3.57-4.9c-.2-.1-1.17-.58-1.35-.64-.18-.07-.32-.1-.45.1-.13.2-.5.64-.62.77-.11.13-.23.14-.43.05-.2-.1-.85-.31-1.61-1-.6-.53-1-1.18-1.11-1.38-.12-.2-.01-.3.09-.4.09-.1.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.25-.02-.35-.05-.1-.45-1.08-.62-1.48-.16-.39-.33-.34-.45-.34h-.38c-.13 0-.35.05-.53.25-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.4 3 .48.21.85.33 1.14.42.48.15.91.13 1.25.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg>
+  </span>
+</a>
+
+<script>
+(function () {
+  "use strict";
+
+  var GOLD = "#B8923F";
+
+  /* ---------- Nav scroll & mobile menu ---------- */
+  var header = document.getElementById("site-header");
+  var mobileToggle = document.getElementById("mobile-toggle");
+  var mobileMenu = document.getElementById("mobile-menu");
+  var menuIcon = document.getElementById("menu-icon");
+  var closeIcon = document.getElementById("close-icon");
+  var menuOpen = false;
+
+  function setScrolled() {
+    if (window.scrollY > 40) header.classList.add("scrolled");
+    else header.classList.remove("scrolled");
+  }
+  window.addEventListener("scroll", setScrolled);
+  setScrolled();
+
+  function toggleMenu(forceClose) {
+    menuOpen = forceClose === true ? false : !menuOpen;
+    mobileMenu.classList.toggle("open", menuOpen);
+    header.classList.toggle("menu-open", menuOpen);
+    menuIcon.style.display = menuOpen ? "none" : "block";
+    closeIcon.style.display = menuOpen ? "block" : "none";
+    menuIcon.setAttribute("stroke", header.classList.contains("scrolled") ? "#1C2620" : "#FAF8F2");
+  }
+  mobileToggle.addEventListener("click", function () { toggleMenu(); });
+  document.querySelectorAll(".mobile-menu nav a").forEach(function (a) {
+    a.addEventListener("click", function () { toggleMenu(true); });
+  });
+
+  /* ---------- Hero slider ---------- */
+  var HERO_SLIDES = [
+    { headline: "Where Every Child Can Thrive", text: "An inspiring environment where students learn, grow and achieve — guided by teachers who know them by name." },
+    { headline: "Excellence in Education", text: "A rigorous, well-rounded curriculum that prepares confident, curious learners for a changing world." },
+    { headline: "Discover Our School", text: "Explore our academic programs, our facilities, and a student life as vibrant as it is purposeful." }
+  ];
+  var heroIndex = 0;
+  var heroSlides = document.querySelectorAll(".hero-slide");
+  var heroDots = document.querySelectorAll(".hero-dot");
+  var heroHeadline = document.getElementById("hero-headline");
+  var heroText = document.getElementById("hero-text");
+  var heroTimer = null;
+  var heroPaused = false;
+
+  function showHeroSlide(i) {
+    heroIndex = (i + HERO_SLIDES.length) % HERO_SLIDES.length;
+    heroSlides.forEach(function (s, idx) { s.classList.toggle("active", idx === heroIndex); });
+    heroDots.forEach(function (d, idx) { d.classList.toggle("active", idx === heroIndex); });
+    heroHeadline.textContent = HERO_SLIDES[heroIndex].headline;
+    heroHeadline.style.animation = "none";
+    void heroHeadline.offsetWidth;
+    heroHeadline.style.animation = "heroFade 0.9s ease";
+    heroText.textContent = HERO_SLIDES[heroIndex].text;
+  }
+  function heroNext() { showHeroSlide(heroIndex + 1); }
+  function heroPrev() { showHeroSlide(heroIndex - 1); }
+  function startHeroTimer() {
+    clearInterval(heroTimer);
+    heroTimer = setInterval(function () { if (!heroPaused) heroNext(); }, 5500);
+  }
+  document.getElementById("hero-next").addEventListener("click", heroNext);
+  document.getElementById("hero-prev").addEventListener("click", heroPrev);
+  heroDots.forEach(function (d, idx) { d.addEventListener("click", function () { showHeroSlide(idx); }); });
+  var heroSection = document.getElementById("home");
+  heroSection.addEventListener("mouseenter", function () { heroPaused = true; });
+  heroSection.addEventListener("mouseleave", function () { heroPaused = false; });
+  startHeroTimer();
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  function observeReveal(el, delayMs) {
+    el.classList.add("reveal");
+    if (delayMs) el.style.transitionDelay = delayMs + "ms";
+    revealObserver.observe(el);
+  }
+
+  document.querySelectorAll(".reveal").forEach(function (el) { revealObserver.observe(el); });
+
+  /* ---------- Counters ---------- */
+  function animateCounter(el, to, suffix) {
+    var duration = 1400;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * to) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function setupCounter(id, to, suffix) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var started = false;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !started) {
+          started = true;
+          animateCounter(el, to, suffix);
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+    obs.observe(el);
+  }
+  setupCounter("counter-years", 4, " yrs");
+  setupCounter("counter-ratio", 14, ":1");
+  setupCounter("counter-placement", 96, "%");
+
+  /* ---------- Why Choose Us ---------- */
+  var WHY_CHOOSE_US = [
+    { icon: 'graduation-cap', title: "Academic Excellence", text: "A curriculum built for depth, not just coverage, with results that consistently open doors." },
+    { icon: 'users', title: "Experienced Teachers", text: "Educators who stay — many for a decade or more — building relationships that last beyond one term." },
+    { icon: 'sparkles', title: "Holistic Development", text: "We grow the whole child: academically, socially, creatively, and physically, in equal measure." },
+    { icon: 'book', title: "Modern Facilities", text: "Purpose-built classrooms, labs, and studios designed around how children actually learn." },
+    { icon: 'shield', title: "Safe Learning Environment", text: "A secure, nurturing campus where every child is known, watched over, and free to be themselves." },
+    { icon: 'trophy', title: "Co-curricular Activities", text: "Sport, music, art and clubs that turn a school day into something students look forward to." }
+  ];
+
+  var ICONS = {
+    'graduation-cap': '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/><path d="M22 10v6"/>',
+    'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    'sparkles': '<path d="m12 3-1.9 4.8L5 9.5l4.9 1.9L12 16l1.9-4.8 4.9-1.9-4.9-1.9Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>',
+    'book': '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    'shield': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+    'trophy': '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'
+  };
+
+  var featureGrid = document.getElementById("feature-grid");
+  WHY_CHOOSE_US.forEach(function (item, i) {
+    var card = document.createElement("div");
+    card.innerHTML =
+      '<div class="feature-card">' +
+        '<div class="feature-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2C4A3B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[item.icon] + '</svg></div>' +
+        '<h3 class="font-serif">' + item.title + '</h3>' +
+        '<p>' + item.text + '</p>' +
+      '</div>';
+    var wrap = card.firstElementChild;
+    featureGrid.appendChild(wrap);
+    observeReveal(wrap, i * 80);
+  });
+
+  /* ---------- Academic Programs ---------- */
+  var ACADEMIC_PROGRAMS = [
+    { level: "Early Years", ages: "Ages 3–5", image: "student.png", text: "Play-based learning that builds curiosity, language, and confidence from the very first day." },
+    { level: "Primary School", ages: "Ages 6–10", image: "study.png", text: "A strong foundation in literacy, numeracy, and inquiry, taught by teachers who specialise in this age." },
+    { level: "Junior School", ages: "Ages 11–13", image: "madarsa.png", text: "Subject specialism begins here, alongside the first steps toward independence and leadership." },
+    { level: "Senior School", ages: "Ages 14–18", image: "madarsa2.png", text: "Exam preparation, university guidance, and the mentorship to help every student choose their own path." }
+  ];
+  var academicGrid = document.getElementById("academic-grid");
+  ACADEMIC_PROGRAMS.forEach(function (p, i) {
+    var card = document.createElement("div");
+    card.innerHTML =
+      '<div class="academic-card">' +
+        '<img src="' + p.image + '" alt="' + p.level + '" />' +
+        '<div class="overlay"></div>' +
+        '<div class="content">' +
+          '<p class="ages">' + p.ages + '</p>' +
+          '<h3 class="font-serif">' + p.level + '</h3>' +
+          '<p class="desc">' + p.text + '</p>' +
+          '<a href="#admissions" class="link">Learn More' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>' +
+          '</a>' +
+        '</div>' +
+      '</div>';
+    var wrap = card.firstElementChild;
+    academicGrid.appendChild(wrap);
+    observeReveal(wrap, i * 90);
+  });
+
+  /* ---------- School Life ---------- */
+  var SCHOOL_LIFE = [
+    { title: "Sports", image: "Tycodo.png" },
+    { title: "Music", image: "safon.png" },
+    { title: "Arts", image: "lunch.png" },
+    { title: "Clubs", image: "madarsa2.png" },
+    { title: "Trips", image: "study.png" },
+    { title: "Community", image: "student.png" }
+  ];
+  var lifeGrid = document.getElementById("life-grid");
+  SCHOOL_LIFE.forEach(function (item, i) {
+    var tall = i % 3 === 1;
+    var card = document.createElement("div");
+    card.innerHTML =
+      '<div class="life-item' + (tall ? " tall" : "") + '">' +
+        '<img src="' + item.image + '" alt="' + item.title + '" />' +
+        '<div class="overlay"></div>' +
+        '<span class="label font-serif">' + item.title + '</span>' +
+      '</div>';
+    var wrap = card.firstElementChild;
+    lifeGrid.appendChild(wrap);
+    observeReveal(wrap, i * 70);
+  });
+
+  /* ---------- Facilities ---------- */
+  var FACILITIES = [
+    { title: "Classrooms", image: "study.png" },
+    { title: "Science Laboratories", image: "student.png" },
+    { title: "Library", image: "madarsa.png" },
+    { title: "Sports Facilities", image: "Tycodo.png" },
+    { title: "ICT Labs", image: "comp.png" },
+    { title: "Dining Hall", image: "lunch.png" }
+  ];
+  var facilityGrid = document.getElementById("facility-grid");
+  FACILITIES.forEach(function (f, i) {
+    var card = document.createElement("div");
+    card.innerHTML =
+      '<div class="facility-card">' +
+        '<div class="facility-img"><img src="' + f.image + '" alt="' + f.title + '" /></div>' +
+        '<h3 class="font-serif">' + f.title + '</h3>' +
+      '</div>';
+    var wrap = card.firstElementChild;
+    facilityGrid.appendChild(wrap);
+    observeReveal(wrap, i * 70);
+  });
+
+  /* ---------- News & Events ---------- */
+  var NEWS_EVENTS = [
+    { image: "comp.png", date: "12 Aug 2026", category: "Admissions", title: "2027 Admissions Now Open for All Grade Levels", text: "Applications for the next academic year are open — here's what families need to know before they apply." },
+    { image: "Tycodo.png", date: "29 Jul 2026", category: "Athletics", title: "Senior School Wins Regional Athletics Championship", text: "Our track and field team brought home the regional title after a season of early-morning training." },
+    { image: "madarsa2.png", date: "14 Jul 2026", category: "Community", title: "Junior School Launches Peer Mentorship Programme", text: "Older students are now paired with new joiners to help them settle in during their first term." },
+    { image: "lunch.png", date: "02 Jul 2026", category: "Arts", title: "Annual Art Exhibition Opens This Friday", text: "Two terms of student work — painting, sculpture, and photography — goes on display this week." }
+  ];
+  var newsGrid = document.getElementById("news-grid");
+  NEWS_EVENTS.forEach(function (item, i) {
+    var card = document.createElement("div");
+    card.innerHTML =
+      '<article class="news-card">' +
+        '<div class="img-wrap"><img src="' + item.image + '" alt="' + item.title + '" /></div>' +
+        '<div class="body">' +
+          '<div class="news-meta"><span>' + item.category + '</span><span class="dot">•</span><span class="date">' + item.date + '</span></div>' +
+          '<h3 class="font-serif">' + item.title + '</h3>' +
+          '<p class="desc">' + item.text + '</p>' +
+          '<a href="#" class="link">Read More' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>' +
+          '</a>' +
+        '</div>' +
+      '</article>';
+    var wrap = card.firstElementChild;
+    newsGrid.appendChild(wrap);
+    observeReveal(wrap, i * 80);
+  });
+
+  /* ---------- Testimonials ---------- */
+  var TESTIMONIALS = [
+    { quote: "Our daughter has grown so much in confidence in just one year. Her teachers know exactly how she learns best.", name: "Wanjiru Kamau", role: "Parent, Primary School" },
+    { quote: "The school treats every child as an individual. It never feels like a factory — it feels like a community.", name: "David Otieno", role: "Parent, Senior School" },
+    { quote: "I was nervous about moving schools mid-year, but the teachers and my new classmates made it easy.", name: "Amara Ochieng", role: "Student, Junior School" }
+  ];
+  var testimonialIndex = 0;
+  var tQuote = document.getElementById("testimonial-quote");
+  var tName = document.getElementById("testimonial-name");
+  var tRole = document.getElementById("testimonial-role");
+  var tDotsWrap = document.getElementById("testimonial-dots");
+
+  TESTIMONIALS.forEach(function (t, i) {
+    var dot = document.createElement("button");
+    dot.className = "testimonial-dot" + (i === 0 ? " active" : "");
+    dot.setAttribute("aria-label", "Show testimonial from " + t.name);
+    dot.addEventListener("click", function () { showTestimonial(i); });
+    tDotsWrap.appendChild(dot);
+  });
+
+  function showTestimonial(i) {
+    testimonialIndex = i;
+    var t = TESTIMONIALS[i];
+    tQuote.style.animation = "none";
+    void tQuote.offsetWidth;
+    tQuote.textContent = '"' + t.quote + '"';
+    tQuote.style.animation = "fadeInSlow 0.6s ease";
+    tName.textContent = t.name;
+    tRole.textContent = t.role;
+    document.querySelectorAll(".testimonial-dot").forEach(function (d, idx) {
+      d.classList.toggle("active", idx === i);
+    });
+  }
+  showTestimonial(0);
+  setInterval(function () { showTestimonial((testimonialIndex + 1) % TESTIMONIALS.length); }, 6000);
+
+  /* ---------- Contact form ---------- */
+  var form = document.getElementById("contact-form");
+  var submitBtn = document.getElementById("submit-btn");
+  var formContainer = document.getElementById("contact-form-container");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    var name = document.getElementById("f-name").value;
+    setTimeout(function () {
+      var firstName = name.split(" ")[0] || "there";
+      formContainer.innerHTML =
+        '<div class="success-box">' +
+          '<div class="check-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FAF8F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>' +
+          '<h3 class="font-serif">Message sent</h3>' +
+          '<p>Thank you, ' + firstName + '. Our admissions team will get back to you within one working day.</p>' +
+          '<button type="button" id="send-another">Send another message</button>' +
+        '</div>';
+      document.getElementById("send-another").addEventListener("click", resetForm);
+    }, 700);
+  });
+
+  function resetForm() {
+    formContainer.innerHTML =
+      '<form id="contact-form">' +
+        '<div class="field">' +
+          '<label for="f-name">Full Name</label>' +
+          '<input required id="f-name" name="name" placeholder="Jane Wanjiku" />' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="f-email">Email</label>' +
+          '<input required type="email" id="f-email" name="email" placeholder="jane@email.com" />' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="f-phone">Phone</label>' +
+          '<input id="f-phone" name="phone" placeholder="+254 7XX XXX XXX" />' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="f-subject">Subject</label>' +
+          '<input id="f-subject" name="subject" placeholder="Admissions enquiry" />' +
+        '</div>' +
+        '<div class="field field-full">' +
+          '<label for="f-message">Message</label>' +
+          '<textarea required rows="4" id="f-message" name="message" placeholder="Tell us a little about your child and what you\'d like to know..."></textarea>' +
+        '</div>' +
+        '<div class="field-full">' +
+          '<button type="submit" class="submit-btn" id="submit-btn">Send Message</button>' +
+        '</div>' +
+      '</form>';
+    attachFormHandler();
+  }
+
+  function attachFormHandler() {
+    var f = document.getElementById("contact-form");
+    var btn = document.getElementById("submit-btn");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      var name = document.getElementById("f-name").value;
+      setTimeout(function () {
+        var firstName = name.split(" ")[0] || "there";
+        formContainer.innerHTML =
+          '<div class="success-box">' +
+            '<div class="check-badge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FAF8F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>' +
+            '<h3 class="font-serif">Message sent</h3>' +
+            '<p>Thank you, ' + firstName + '. Our admissions team will get back to you within one working day.</p>' +
+            '<button type="button" id="send-another">Send another message</button>' +
+          '</div>';
+        document.getElementById("send-another").addEventListener("click", resetForm);
+      }, 700);
+    });
+  }
+
+  /* ---------- Footer copyright ---------- */
+  document.getElementById("footer-copyright").textContent =
+    "© " + new Date().getFullYear() + " Starsky International. All rights reserved.";
+
+  /* ---------- WhatsApp floating button ---------- */
+  var WHATSAPP_NUMBER = "+254705641084";
+  var WHATSAPP_MESSAGE = encodeURIComponent("Hello, I would like to learn more about your school and admissions.");
+  var fab = document.getElementById("whatsapp-fab");
+  fab.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + WHATSAPP_MESSAGE;
+  fab.addEventListener("mouseenter", function () { fab.classList.add("hovered"); });
+  fab.addEventListener("mouseleave", function () { fab.classList.remove("hovered"); });
+
+})();
+</script>
+</body>
+</html>
