@@ -59,7 +59,7 @@
   }
   .logo-link { display: flex; align-items: center; gap: .75rem; flex-shrink: 0; }
   .logo-badge {
-    width: 52px; height: 48px; object-fit: contain;
+    width: 64px; height: 60px; object-fit: contain;
   }
   .logo-text {
     font-size: 1.125rem; line-height: 1.3;
@@ -467,7 +467,7 @@
   <div class="max-w-7xl container-pad">
     <div class="nav-inner">
       <a href="#home" class="logo-link">
-        <img src="logo.png" alt="Starsky International Education Center logo" class="logo-badge" />
+        <img src="school-logo.jpg" alt="Starsky International Education Center logo" class="logo-badge" />
         <span class="logo-text font-serif">Starsky International</span>
       </a>
 
@@ -691,7 +691,7 @@
             </span>
             <div>
               <p class="lbl">Address</p>
-              <p class="val">Ridgeway Lane, Off Limuru Road, Nairobi, Kenya</p>
+              <p class="val">Kirichwa Lane, Adams Arcade</p>
             </div>
           </div>
           <div class="contact-item">
@@ -700,7 +700,7 @@
             </span>
             <div>
               <p class="lbl">Phone</p>
-              <p class="val">+254 700 000 000</p>
+              <p class="val">0705641084</p>
             </div>
           </div>
           <div class="contact-item">
@@ -770,7 +770,7 @@
     <div class="footer-grid">
       <div class="footer-col">
         <div class="footer-logo">
-          <img src="logo.png" alt="Starsky International Education Center logo" class="logo-badge" />
+          <img src="school-logo.jpg" alt="Starsky International Education Center logo" class="logo-badge" />
           <span class="font-serif">Starsky International</span>
         </div>
         <p>A day school in Nairobi for students aged 3 to 18, built around small classes and teachers who stay.</p>
@@ -800,16 +800,10 @@
       <div class="footer-col">
         <h4>Contact</h4>
         <ul>
-          <li>Ridgeway Lane, Off Limuru Road, Nairobi</li>
-          <li>+254 700 000 000</li>
+          <li>Kirichwa Lane, Adams Arcade</li>
+          <li>0705641084</li>
           <li>@starskyschool</li>
         </ul>
-        <div class="footer-socials">
-          <a href="https://facebook.com/starskyschool" target="_blank" rel="noopener noreferrer" aria-label="Starsky School on Facebook">@starskyschool</a>
-          <a href="https://instagram.com/starskyschool" target="_blank" rel="noopener noreferrer" aria-label="Starsky School on Instagram">@starskyschool</a>
-          <a href="https://x.com/starskyschool" target="_blank" rel="noopener noreferrer" aria-label="Starsky School on X">@starskyschool</a>
-          <a href="https://linkedin.com/company/starskyschool" target="_blank" rel="noopener noreferrer" aria-label="Starsky School on LinkedIn">@starskyschool</a>
-        </div>
       </div>
     </div>
 
@@ -1014,10 +1008,9 @@
   /* ---------- School Life ---------- */
   var SCHOOL_LIFE = [
     { title: "Sports", image: "Tycodo.png" },
-    { title: "Music", image: "safon.png" },
     { title: "Arts", image: "lunch.png" },
     { title: "Clubs", image: "madarsa2.png" },
-    { title: "Trips", image: "study.png" },
+    { title: "Trips", image: "trip-zebra.jpg" },
     { title: "Community", image: "student.png" }
   ];
   var lifeGrid = document.getElementById("life-grid");
@@ -1200,7 +1193,7 @@
     "© " + new Date().getFullYear() + " Starsky International. All rights reserved.";
 
   /* ---------- WhatsApp floating button ---------- */
-  var WHATSAPP_NUMBER = "+254705641084";
+  var WHATSAPP_NUMBER = "254705641084";
   var WHATSAPP_MESSAGE = encodeURIComponent("Hello, I would like to learn more about your school and admissions.");
   var fab = document.getElementById("whatsapp-fab");
   fab.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + WHATSAPP_MESSAGE;
